@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Approximator Ever</title>
+<link rel="stylesheet" href="/style/approximator.css">
+<script src="https://www.desmos.com/api/v1.10/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+</head>
+<body>
+	<div id="control-panel">
+		<div class="header">Function Approximator</div>
+		<div id="point-input-container">
+			<div class="header">
+				Points <input type="number" id="number-spinbox-input" class="number-spinbox-input" value="10" min="8" max="12"
+					placeholder="10" onkeypress="return isNumberKey(event)"> <label>Randomized<input type="checkbox"
+					id="table-randomize-checkbox" />
+				</label>
+				<button id="clear-table-button">Clear</button>
+				<button id="fill-table-button">Fill</button>
+			</div>
+			<div id="point-table-container">
+				<table id="point-table">
+					<tbody>
+						<tr>
+							<th scope="row">x</th>
+						</tr>
+						<tr>
+							<th scope="row">y</th>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div id="method-input-container">
+			<div class="header">Approximation Methods</div>
+			<div class="method-checkbox-container">
+				<input type="checkbox" class="method-checkbox" value="polynomial-1"> Linear
+			</div>
+			<div class="method-checkbox-container">
+				<input type="checkbox" class="method-checkbox" value="polynomial-2"> Square
+			</div>
+			<div class="method-checkbox-container">
+				<input type="checkbox" class="method-checkbox" value="polynomial-3"> Cubic
+			</div>
+			<div class="method-checkbox-container">
+				<input type="checkbox" class="method-checkbox" value="polynomial-4"> 4th Degree Polynomial
+			</div>
+			<div class="method-checkbox-container">
+				<input type="checkbox" class="method-checkbox" value="polynomial-5"> 5th Degree Polynomial
+			</div>
+			<div class="method-checkbox-container">
+				<input type="checkbox" class="method-checkbox" value="polynomial-6"> 6th Degree Polynomial
+			</div>
+			<div class="method-checkbox-container">
+				<input type="checkbox" class="method-checkbox" value="polynomial-7"> 7th Degree Polynomial
+			</div>
+			<div class="method-checkbox-container">
+				<input type="checkbox" class="method-checkbox" value="polynomial-8"> 8th Degree Polynomial
+			</div>
+			<div class="method-checkbox-container">
+				<input type="checkbox" class="method-checkbox" value="power"> Power
+			</div>
+			<div class="method-checkbox-container">
+				<input type="checkbox" class="method-checkbox" value="log"> Logarithmic
+			</div>
+			<div class="method-checkbox-container">
+				<input type="checkbox" class="method-checkbox" value="exp"> Exponential
+			</div>
+		</div>
+		<div id="button-container">
+			<button id="export-form-button" class="generic-button">Export</button>
+			<button id="import-form-button" class="generic-button">Import</button>
+			<button id="solve-button" class="generic-button">Solve</button>
+		</div>
+	</div>
+	<div id="view-panel">
+		<div id="desmos-container">
+			<!--			<div class="no-click overlay"></div>-->
+		</div>
+		<div id="solution-container">
+			<div id="solution-display">
+				<div id="solution-display-header">
+					<div id="page-name"></div>
+					<div id="page-number">0/0</div>
+					<button id="nav-forward-button" class="generic-button"><</button>
+					<button id="nav-back-button" class="generic-button">></button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<script>
+	MathJax = {
+		    tex: {
+		        inlineMath: [['$', '$'], ['\$', '\$']]
+		    },
+		    startup: {
+		        ready: () => {
+		            MathJax.startup.defaultReady();
+		            window.mathJaxReady = true;
+		            if (window.mathJaxQueue) {
+		                window.mathJaxQueue.forEach(fn => fn());
+		                window.mathJaxQueue = [];
+		            }
+		        }
+		    }
+		};
+	</script>
+	<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+	<script type="module" src="/script/approximator.js"></script>
+</body>
+</html>

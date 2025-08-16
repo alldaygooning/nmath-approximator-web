@@ -1,0 +1,84 @@
+#control-panel {
+	width: 100%;
+	height: 100%;
+	grid-row: 2/5;
+	grid-column: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+}
+
+.header {
+	font-weight: bold;
+	font-size: 2em;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	margin: 2.5% 5% 2.5% 5%;
+	gap: 2%;
+}
+
+.header label {
+	font-size: 1em;
+}
+
+#control-panel .header {
+	width: 90%;
+}
+
+#control-panel #point-input-container .header,
+#control-panel #method-input-container .header {
+	font-size: 1em;
+	justify-content: flex-start;
+}
+
+#control-panel #point-input-container {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+}
+
+.number-spinbox-input {
+	width: 40px;
+	font-family: inherit;
+}
+
+#control-panel #point-input-container #point-table-container {
+	width: 90%;
+	margin: 0 5% 0 5%;
+}
+
+#point-table {
+	border: 1px solid black;
+	border-collapse: collapse;
+}
+
+#point-table th, #point-table td {
+	border: 1px solid black;
+	width: 40px;
+	position: relative;
+}
+
+.point-input {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 80%;
+	height: 80%;
+	overflow-x: auto;
+}
+
+#method-input-container {
+	width: 100%;
+	height: 40%;
+}
+
+.method-checkbox-container{
+	justify-content: center;
+	font-size: 0.75em;
+}
